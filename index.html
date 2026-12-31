@@ -290,7 +290,9 @@
                 overlaySubtitle.textContent = "No tienes tareas apuntadas. ¡Puedes salir!";
             } else if (pending.length === 0) {
                 checkOverlay.classList.add("ok");
-                overlayTitle.textContent = "¡Felicidades máquina, lo tienes todo en orden!";
+                overlayTitle.textContent = listId === "melanisp"
+                    ? "¡Felicidades yegua madre, lo tienes todo en orden!"
+                    : "¡Felicidades máquina, lo tienes todo en orden!";
                 overlaySubtitle.textContent = "Has completado todas tus tareas, un pasito más para superar tu TDAH.";
                 if (navigator.vibrate) navigator.vibrate(100);
             } else {
