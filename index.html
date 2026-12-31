@@ -218,7 +218,7 @@
         </header>
 
         <div class="add-box">
-            <input type="text" id="taskInput" placeholder="Ej: Recoger el cuarto..." />
+            <input type="text" id="taskInput" placeholder="Ej: Decirle te quiero al amor de mi vida..." />
             <button class="btn-add" id="addBtn">Añadir</button>
         </div>
 
@@ -226,7 +226,7 @@
         <div id="emptyState" class="empty">Cargando tareas...</div>
 
         <button class="btn-secondary" id="resetBtn">Desmarcar todas</button>
-        <button class="btn-secondary" id="testCheckBtn">Probar verificación de salida</button>
+        <button class="btn-secondary" id="testCheckBtn">Comprobar tareas</button>
     </div>
 
     <!-- Alerta a pantalla completa para QR / NFC -->
@@ -297,10 +297,10 @@
             } else {
                 checkOverlay.classList.add("pending");
                 overlayTitle.textContent = `¡Espera! Te faltan ${pending.length}`;
-                overlaySubtitle.textContent = "Antes de salir, recuerda completar:";
+                overlaySubtitle.textContent = "Antes de salir de casa, recuerda que te queda por hacer:";
                 pending.forEach(t => {
                     const li = document.createElement("li");
-                    li.textContent = "☐ " + t.text;
+                    li.textContent = t.text;
                     pendingList.appendChild(li);
                 });
                 if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
@@ -311,7 +311,7 @@
         function renderTasks() {
             taskList.innerHTML = "";
             if (currentTasks.length === 0) {
-                emptyState.textContent = "No hay tareas todavía. Añade una arriba.";
+                emptyState.textContent = "No hay tareas todavía, añade una arriba.";
                 emptyState.style.display = "block";
                 return;
             }
